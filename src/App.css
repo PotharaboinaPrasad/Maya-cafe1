@@ -1,0 +1,338 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap');
+
+/* Global App Styling */
+/* FORCE EDGE-TO-EDGE DESKTOP */
+html, body, #root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevents double scrollbars */
+}
+.app-container {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fdfaf6; /* Warm off-white background */
+  min-height: 100vh;
+  padding: 40px 20px;
+  text-align: center;
+  color: #3e2723; /* Dark brown coffee text color */
+}
+
+/* Header & Title Styling */
+.header {
+  margin-bottom: 50px;
+}
+
+.cafe-title {
+  font-family: 'Pacifico', cursive; /* Fancy script font */
+  font-size: 4.5rem; /* Huge text */
+  margin: 0;
+  color: #6d4c41;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow */
+}
+
+
+/* Menu Grid & Big Cards */
+.menu-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px; /* More space between cards */
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  width: 240px; /* Bigger boxes */
+  padding: 25px;
+  box-shadow: 0 10px 20px rgba(109, 76, 65, 0.1); /* Elegant shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px); /* Card floats up when hovered */
+  box-shadow: 0 15px 30px rgba(109, 76, 65, 0.15);
+}
+
+/* Image Placeholder (Emoji) */
+.pic-placeholder {
+  height: 140px;
+  background: #f5ebe6;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem; /* Massive emojis */
+}
+
+.item-name {
+  font-size: 1.8rem;
+  margin: 10px 0 5px;
+}
+
+.item-price {
+  font-size: 1.2rem;
+  color: #795548;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Plus/Minus Controls */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: #f5ebe6;
+  padding: 10px;
+  border-radius: 50px;
+}
+
+.qty-btn {
+  background: white;
+  color: #5c4033;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: background 0.2s;
+}
+
+.qty-btn:hover {
+  background: #e0d4cc;
+}
+
+.qty-display {
+  font-size: 1.5rem;
+  font-weight: bold;
+  width: 30px;
+}
+
+/* Big Action Button */
+.print-btn {
+  margin-top: 50px;
+  padding: 15px 40px;
+  font-size: 1.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  background: linear-gradient(135deg, #8d6e63, #5c4033);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(92, 64, 51, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.print-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 20px rgba(92, 64, 51, 0.4);
+}
+
+/* History Section */
+
+
+
+/* ==========================================
+   LAYOUT: FULL-HEIGHT SIDEBAR + SCROLLING MAIN
+========================================== */
+.app-layout {
+  display: flex;
+  height: 100vh; /* Forces the app to be exactly window height */
+  overflow: hidden; /* Prevents the whole page from scrolling */
+}
+
+.sidebar {
+  width: 260px;
+  height: 100vh; /* Forces the sidebar to stretch from top to bottom */
+  background-color: #3e2723;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 0;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.15);
+  z-index: 10;
+  flex-shrink: 0; /* Prevents the sidebar from squishing */
+}
+
+/* The rest of your sidebar styles stay the same */
+.sidebar-logo {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #f5ebe6;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.sidebar-box {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  background-color: #4e342e;
+  border: 2px solid #5c4033;
+  color: #d7ccc8;
+  padding: 18px 20px;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.sidebar-box .icon {
+  font-size: 1.5rem;
+  margin-right: 15px;
+}
+
+.sidebar-box:hover {
+  background-color: #5c4033;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.sidebar-box.active {
+  background-color: #fdfaf6;
+  color: #3e2723;
+  border-color: #fdfaf6;
+  box-shadow: 0 4px 15px rgba(253, 250, 246, 0.2);
+}
+
+.main-content {
+  flex: 1; 
+  padding: 40px;
+  height: 100vh; /* Right side matches window height */
+  overflow-y: auto; /* Adds a scrollbar ONLY to the right side if menu gets too big */
+  background-color: #fdfaf6;
+}
+
+/* ==========================================
+   CASHIER SCREEN STYLES (Fixed Layout)
+========================================== */
+.pos-container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%; /* Stretches to fill the right-side window */
+  position: relative;
+}
+
+.header { margin-bottom: 50px; }
+
+/* ... (Keep your existing .cafe-title, .subtitle, and .card styles the same) ... */
+
+.menu-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding-bottom: 120px; /* Adds invisible space at the bottom so the floating button doesn't hide your last row of items */
+}
+
+/* 1. Force the main area to be a flexible column */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  height: 100vh;
+  display: flex; /* Turn this into a flex container */
+  flex-direction: column; /* Stack children vertically */
+  background-color: #fdfaf6;
+  overflow: hidden; /* Prevent the outer container from scrolling */
+}
+
+/* 2. Update POS container to fill the space */
+.pos-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* 3. Make the menu grid scrollable while the button stays fixed below it */
+.menu-grid {
+  flex-grow: 1; /* Take up all available space */
+  overflow-y: auto; /* Only the grid will scroll! */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+/* 4. The button now just sits at the bottom of the flex column */
+.print-btn {
+  margin: 20px auto; /* Centers the button */
+  padding: 15px 50px;
+  font-size: 1.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  background: linear-gradient(135deg, #8d6e63, #5c4033);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(92, 64, 51, 0.5);
+  transition: transform 0.2s;
+  flex-shrink: 0; /* Ensures the button never shrinks */
+}
+
+/* ==========================================
+   ADMIN DASHBOARD STYLES (The missing block)
+========================================== */
+.admin-container {
+  padding: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  overflow-y: auto; /* Allows the table to scroll if it gets long */
+}
+
+.admin-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #3e2723;
+}
+
+.table-wrapper {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  background: #6d4c41;
+  color: #f5ebe6;
+  padding: 18px;
+  text-align: left;
+  font-size: 1.1rem;
+}
+
+.admin-table td {
+  padding: 18px;
+  border-bottom: 1px solid #eee;
+  color: #5d4037;
+  font-size: 1rem;
+}
+
+.admin-table tr:hover {
+  background-color: #fafafa;
+}
