@@ -35,7 +35,7 @@ function POSScreen() {
     generatePDFReceipt(orderItems, total, dateStr);
 
     try {
-      await fetch("https://the-maya-cafe-1.onrender.com/checkout", {
+      await fetch(import.meta.env.VITE_API_URL + "/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ items: orderItems, total: total })
@@ -112,7 +112,7 @@ function AdminDashboard() {
 
   useEffect(() => {
     // We use "no-store" to force the browser to get fresh data from the Python DB
-    fetch("https://the-maya-cafe-1.onrender.com/history", { cache: "no-store" })
+    fetch(import.meta.env.VITE_API_URL + "/history", { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error("Database connection failed");
         return res.json();
